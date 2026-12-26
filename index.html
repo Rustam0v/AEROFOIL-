@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>IELTS Academic Reading — What makes us human?</title>
+<style>
+
+:root{--bg:#f5f6f8;--panel:#fff;--text:#30343b;--muted:#68717c;--accent:#d71920;--line:#dfe2e7;--soft:#f7f8fa;--good:#eaf6ee;--goodline:#29965b;--bad:#fff0f0;--badline:#c83b43;--shadow:0 10px 30px #1822350b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg)}body:before{content:"";position:fixed;inset:0 auto 0 0;width:6px;background:linear-gradient(var(--accent) 0 67%,#858b94 67%);z-index:20}
+button,input{font:inherit}.topbar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.brand{font-size:18px;font-weight:800;color:var(--accent);letter-spacing:-.4px}.theme{border:1px solid var(--line);border-radius:9px;padding:8px 13px;background:var(--soft);color:var(--text);cursor:pointer;font-size:13px;font-weight:700}
+.layout{max-width:1800px;margin:auto;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(470px,.98fr);height:calc(100vh - 60px);background:var(--panel);box-shadow:var(--shadow)}.passage,.questions{overflow-y:auto;min-width:0;padding:25px clamp(20px,2.2vw,36px) 38px;scrollbar-gutter:stable}.passage{border-right:1px solid var(--line)}.kicker{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.07em;text-transform:uppercase;margin:0 0 12px}.passage-title{font-size:23px;line-height:1.3;color:var(--accent);margin:0 0 9px;letter-spacing:-.35px}.subtitle{font-size:14px;color:var(--muted);font-style:italic;margin:0 0 17px}.instruction{font-size:12px;color:var(--muted);margin:0 0 14px}.passage-content{font-size:13px;line-height:1.82}.passage-content p{margin:0 0 15px}
+.timer{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:13px 15px;margin-bottom:16px}.timer-head{display:flex;align-items:center;justify-content:space-between}.timer h2{font-size:14px;margin:0}.optional{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.clock{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 8px}.timer-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.timer-controls label{font-size:11px;color:var(--muted)}.timer input{width:50px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);text-align:center}
+.btn{border:0;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:750;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#e9ebef;color:#303640}.group{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:15px;margin:0 0 15px}.group h2{font-size:16px;margin:0 0 4px}.group .instruction{margin-bottom:12px}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:9px}.completion-table{width:100%;border-collapse:collapse;font-size:12px}.completion-table th,.completion-table td{padding:10px 11px;border:1px solid var(--line);vertical-align:top;text-align:left}.completion-table th{background:var(--soft);font-weight:750}.completion-table td:first-child{width:24%;font-weight:700}.completion-table input{width:100%;min-width:95px;border:1px solid #aeb8c5;border-radius:5px;padding:6px 8px;background:var(--panel);color:var(--text)}
+.question{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin:8px 0}.qtitle{display:flex;gap:9px;align-items:flex-start;font-weight:650;line-height:1.5;margin-bottom:9px}.qnum{display:inline-flex;align-items:center;justify-content:center;flex:0 0 27px;height:25px;border-radius:8px;background:#fff0f1;color:var(--accent);font-size:12px;font-weight:800}.options{display:grid;gap:7px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;background:var(--panel);font-size:12px;line-height:1.45}.option:hover{border-color:#d58b91}.option:has(input:checked){border-color:var(--accent);background:#fff5f5;box-shadow:inset 3px 0 var(--accent)}.option input{accent-color:var(--accent);margin:2px 0 0;flex:0 0 auto}.tf-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tf-options .option{align-items:center}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.actions .btn{padding:12px}.results{display:none;margin-top:15px;border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--panel)}.results.show{display:block}.results h3{font-size:15px;margin:0 0 5px}.results p{font-size:12px;color:var(--muted);margin:0 0 10px}.score{font-size:25px;font-weight:850;margin:2px 0 5px;color:var(--accent);font-variant-numeric:tabular-nums}.response-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.response-item{font-size:12px;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px;display:flex;flex-direction:column;gap:3px}.response-item.is-correct{background:var(--good);border-color:var(--goodline);color:#174b2d}.response-item.is-incorrect{background:var(--bad);border-color:var(--badline);color:#70252a}.response-item .response-detail{color:inherit;opacity:.82}.response-item .justification{color:inherit}.response-item .justification p{color:inherit}.response-status{font-weight:800}.response-detail{font-size:11px;color:var(--muted)}.justification{margin-top:7px;border-top:1px solid var(--line);padding-top:6px;font-size:12px}.justification summary{color:var(--accent);font-weight:800;cursor:pointer}
+.highlight-toolbar{display:none;position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);box-shadow:0 5px 20px #0002;border-radius:9px;padding:6px;gap:6px}.highlight-toolbar button{border:0;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:750;cursor:pointer}.hl-yellow{background:#fff0a8;color:#382900}.hl-green{background:#bce8c9;color:#153d25}.highlight-yellow{background:#fff0a8!important;color:#382900!important;border-radius:3px;padding:0 1px}.highlight-green{background:#bce8c9!important;color:#153d25!important;border-radius:3px;padding:0 1px}.answer-evidence{background:#ffe58a!important;color:#302500!important;border-radius:3px;padding:1px 2px;box-shadow:0 0 0 2px #ffe58a;scroll-margin-top:90px}.answer-evidence-label{display:inline-flex;vertical-align:super;margin:0 3px 0 5px;padding:2px 6px;border-radius:6px;background:#d71920;color:#fff!important;font-size:10px;font-weight:850}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.dark{color-scheme:dark;--bg:#080a0d;--panel:#101318;--text:#edf0f4;--muted:#a0a8b4;--line:#2b3039;--soft:#171b21;--shadow:0 10px 35px #0007}body.dark .topbar{background:#0d1014}body.dark .secondary{background:#303640;color:#f2f4f7}body.dark .option:has(input:checked){background:#28191e;border-color:#ff5965}
+body.dark .response-item{background:#1a1e25;color:#edf0f4;border-color:#343b46}
+body.dark .response-item.is-correct{background:#173526;border-color:#3c9b68;color:#e4ffed}
+body.dark .response-item.is-incorrect{background:#3a2025;border-color:#d45a64;color:#fff0f1}
+body.dark .response-item .response-detail,body.dark .response-item .justification,body.dark .response-item .justification p{color:inherit}body.dark .highlight-yellow,body.dark .highlight-yellow *{background:#fff0a8!important;color:#332600!important}body.dark .highlight-green,body.dark .highlight-green *{background:#bce8c9!important;color:#153d25!important}body.dark .answer-evidence,body.dark .answer-evidence *{background:#ffe58a!important;color:#302500!important}
+.mobile-tabs{display:none}
+@media(max-width:900px){html,body{height:100%;overflow:hidden}.topbar{position:fixed;top:0;left:0;right:0;height:64px;padding:0 16px 0 22px}.layout{position:fixed;top:64px;bottom:78px;left:0;right:0;height:auto;display:block;overflow:hidden}.passage,.questions{position:absolute;inset:0;width:100%;height:100%;overflow-y:auto;padding:22px 18px 34px;display:none;border:0}.passage.mobile-active,.questions.mobile-active{display:block}.passage-content{font-size:15px;line-height:1.82}.mobile-tabs{position:fixed;display:grid;grid-template-columns:1fr 1fr;gap:8px;left:0;right:0;bottom:0;z-index:15;padding:8px 12px calc(8px + env(safe-area-inset-bottom));min-height:78px;background:var(--panel);border-top:1px solid var(--line)}.mobile-tab{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:58px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--text);font-weight:750;cursor:pointer}.mobile-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}.mobile-tab small{font-size:10px;font-weight:500}.actions{grid-template-columns:1fr}.response-list{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.brand{font-size:16px}.passage-title{font-size:25px}.tf-options{grid-template-columns:1fr}.response-list{grid-template-columns:1fr}.timer-controls{display:grid;grid-template-columns:auto minmax(42px,1fr) auto minmax(42px,1fr)}.timer-controls button{min-height:40px}}
+
+
+.word-bank-wrap{margin-top:13px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.word-bank-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:12px}
+.word-bank-heading span,.drag-hint{font-size:10px;color:var(--muted)}
+.word-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.word-option{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:grab;user-select:none;font-size:12px;transition:border-color .15s,opacity .15s,background .15s}
+.word-option b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 23px;height:23px;border-radius:6px;background:#fff0f1;color:var(--accent);font-size:12px}
+.word-option:hover,.word-option.selected{border-color:var(--accent);background:#fff5f5}
+.word-option:active{cursor:grabbing}
+.word-option.used{opacity:.35;cursor:not-allowed;border-style:dashed}
+.word-option.dragging{opacity:.45}
+.drop-slot{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;min-width:90px;min-height:31px;margin:2px 3px;padding:3px 8px;border:1.5px dashed #aeb8c5;border-radius:6px;background:var(--panel);color:var(--text);cursor:pointer;font-size:12px;font-weight:800;transition:background .15s,border-color .15s}
+.drop-slot .drop-placeholder{font-size:10px;font-weight:500;color:var(--muted)}
+.drop-slot.filled{border-style:solid;border-color:var(--accent);background:#fff5f5;color:var(--accent)}
+.drop-slot.drag-over{border-color:var(--accent);background:#ffe9eb;box-shadow:0 0 0 2px #d7192020}
+body.dark .word-option:hover,body.dark .word-option.selected,body.dark .drop-slot.filled{background:#28191e}
+body.dark .word-option b{background:#3a2025;color:#ff9ba2}
+.drag-hint{margin:9px 0 0}
+@media(max-width:560px){.word-bank{grid-template-columns:repeat(2,minmax(0,1fr))}.word-bank-heading{display:block}.word-bank-heading span{display:block;margin-top:3px}.drop-slot{min-width:78px}}
+
+
+/* Matching task: draggable sentence endings */
+.matching-task{display:grid;gap:18px}
+.ending-bank-wrap{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:16px}
+.ending-bank-wrap h3{margin:0 0 3px;font-size:15px}
+.matching-hint{margin:0 0 12px;color:var(--muted);font-size:12px}
+.ending-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ending-chip{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:grab;line-height:1.4;transition:border-color .15s,background .15s,opacity .15s}
+.ending-chip b{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:7px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--accent)}
+.ending-chip:active{cursor:grabbing}
+.ending-chip.dragging{opacity:.4}.ending-chip.selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
+.ending-chip.used{display:none}
+.match-question{padding:14px!important}
+.match-slot{width:100%;min-height:48px;margin-top:10px;padding:10px 13px;border:1.5px dashed #aeb5bf;border-radius:10px;background:var(--soft);color:var(--muted);text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
+.match-slot.drag-over{border:2px dashed var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.match-slot.filled{border-style:solid;border-color:var(--accent);background:var(--panel);color:var(--text)}
+.match-slot .placed-letter{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:7px;background:color-mix(in srgb,var(--accent) 11%,var(--panel));color:var(--accent);font-weight:800}
+.match-slot .remove-match{margin-left:auto;color:var(--muted);font-size:12px}
+.match-value{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+@media(max-width:650px){.ending-bank{grid-template-columns:1fr}.ending-bank-wrap{padding:12px}.ending-chip{padding:10px}}
+
+\n/* Matching interaction styles copied from the working AI passage */\n
+
+
+.word-bank-wrap{margin-top:13px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:9px}\n
+.word-bank-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:12px}\n
+.word-bank-heading span,.drag-hint{font-size:10px;color:var(--muted)}\n
+.word-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}\n
+.word-option{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:grab;user-select:none;font-size:12px;transition:border-color .15s,opacity .15s,background .15s}\n
+.word-option b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 23px;height:23px;border-radius:6px;background:#fff0f1;color:var(--accent);font-size:12px}\n
+.word-option:hover,.word-option.selected{border-color:var(--accent);background:#fff5f5}\n
+.word-option:active{cursor:grabbing}\n
+.word-option.used{opacity:.35;cursor:not-allowed;border-style:dashed}\n
+.word-option.dragging{opacity:.45}\n
+.drop-slot{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;min-width:90px;min-height:31px;margin:2px 3px;padding:3px 8px;border:1.5px dashed #aeb8c5;border-radius:6px;background:var(--panel);color:var(--text);cursor:pointer;font-size:12px;font-weight:800;transition:background .15s,border-color .15s}\n
+.drop-slot .drop-placeholder{font-size:10px;font-weight:500;color:var(--muted)}\n
+.drop-slot.filled{border-style:solid;border-color:var(--accent);background:#fff5f5;color:var(--accent)}\n
+.drop-slot.drag-over{border-color:var(--accent);background:#ffe9eb;box-shadow:0 0 0 2px #d7192020}\n
+body.dark .word-option:hover,body.dark .word-option.selected,body.dark .drop-slot.filled{background:#28191e}\n
+body.dark .word-option b{background:#3a2025;color:#ff9ba2}\n
+.drag-hint{margin:9px 0 0}\n.word-bank{grid-template-columns:repeat(2,minmax(0,1fr))}\n.word-bank-heading{display:block}\n.word-bank-heading span{display:block;margin-top:3px}\n.drop-slot{min-width:78px}\n.matching-questions{display:grid;gap:12px;margin-top:16px}.matching-questions .question{display:block}\n
+.passage-lead{font-weight:650;color:var(--muted);margin:0 0 18px}.paragraph-letter{font-size:16px;font-weight:850;color:var(--accent);margin:22px 0 5px}
+.inline-answer{display:inline-block;min-width:92px;max-width:145px;border:0;border-bottom:2px solid var(--accent);border-radius:4px 4px 0 0;padding:5px 7px;background:var(--soft);color:var(--text);font:inherit;font-weight:700;text-align:center}
+.inline-answer:focus{outline:2px solid var(--accent);outline-offset:2px}
+.summary-question{padding:17px!important;line-height:2.5}.summary-question h3{margin:0 0 8px}
+.multi-options{display:grid;gap:9px;margin-top:14px}.multi-option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}.multi-option input{margin-top:4px;accent-color:var(--accent);width:17px;height:17px;flex:0 0 auto}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">IELTS Reading Practice</div><button class="theme" id="themeToggle" type="button">☾ Night mode</button></header>
+<main class="layout">
+<section class="passage mobile-active" id="passagePanel">
+<div class="kicker">Academic Reading · Passage 2</div>
+<h1 class="passage-title">THE AEROFOIL</h1>
+<p class="instruction">You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.</p>
+<div class="passage-content" id="passageText"><p class="passage-lead">The shape of an aeroplane's wing plays a key role in the achievement of flight</p><h2 class="paragraph-letter">A</h2><p data-paragraph="A">The magic of flight lies in the interaction between the wings of a plane and the air. If the shape of the wing—the aerofoil—is right and the plane is moving fast enough, the wing is pushed into the air as it slices through it. It seems like magic because our all-too- literal brains tell us that because air is invisible it must be insubstantial too. But air is not nothing; air is a substance completely comprised of gases. If you think of a wing slicing through water rather than air, you can begin to imagine how air might provide the upward push that aeronautical scientists call lift the key to the aerofoils lift is the flow of air around it. Air flows around an aerofoil because the aerofoil is moving. just as the bow of a boat creates a flow in still water. What matters is the way the curved shape of the aerofoil diverts the flow around it.</p><h2 class="paragraph-letter">B</h2><p data-paragraph="B">To really see why, it is worth carrying out an experiment with knives and spoons under a running tap. Hold the blade of a knife vertically in a stream of water and the water flows straight and undisturbed past the blade. Twist the blade slightly at an angle to the stream and you can see how it begins to block and split the flow, breaking it into turbulent eddies—and you may see the turbulence increase as you increase the angle of the knife. Hold the convex side of a spoon under the stream instead, however, and something different happens. The spoon diverts the water but does not disrupt it. You have to twist the spoon at a much steeper angle before it disrupts the flow. Like the curvature of the spoon, the curvature of the aerofoil ensures the flow of air around it is diverted but not broken up.</p><h2 class="paragraph-letter">C</h2><p data-paragraph="C">The curvature of the spoon, like that of the aerofoil is crucial. Far above or below the aerofoil, the airflow is undisturbed, but the closer the air is to the aerofoil the more the flow is bent to follow the aerofoils shape. As the airflow changes direction, it begins to push in a different direction too, and the more it bends, the greater the change. Right on top and underneath the aerofoil, the airflow is turned effectively at right angles, pushing the aerofoil upwards and creating lift. Since it is the way that the airflow is distorted that creates lift, it is evident that the pattern of the airflow distortion is critical. This depends on the angle that the aerofoil moves through the air—its angle of attack the steeper the angle, the greater the lift.</p><h2 class="paragraph-letter">D</h2><p data-paragraph="D">The overall shape of the aerofoil is also crucial. A gentle, thin, curve provides the best lift, and this is the shape of the wings of birds as well as the shape that the flexible wings of hang-gliders and microlights bend into. But it is hard to make a large wing strong enough in this shape. So, the wings of most large aircraft are, in profile, the shape of a narrow teardrop. This shape does not give us much lift, which is why the wings have to be huge. They are hollow inside, which provides room for fuel storage. There are also flaps on the rear of the wings that can be swung up or down to alter the aerofoil curvature and its effective angle of attack and so allow the pilot to climb or descend.</p><h2 class="paragraph-letter">E</h2><p data-paragraph="E">Of course the wings of birds were the original inspiration for the aerofoil. Countless thinkers in the distant past must have marvelled at birds gliding through the sky and guessed that they were held aloft by their outstretched wings. And perhaps some it was the shape of the wings that mattered, such as the 5th-century Greek philosopher Archytas who is said to have built a mechanical bird that flew. Brave pioneers like the 9th-century Cordoban inventor, Abbas Ibn-fimas, were even bold enough to strap artificial wings to their arms and leap from high places. Ibn-fimas was lucky enough to glide through the air for ten minutes before crash-landing and almost breaking his neck.</p><h2 class="paragraph-letter">F</h2><p data-paragraph="F">Yet the first person who really began to explore the shape of wings methodically was the British engineer Sir George Cayley (1773–1857) and it is to Cayley that we owe the idea of the curved aerofoil Cayley was an extraordinary and inventive man, and he is credited with developing self-righting lifeboats, wire-spoked wheels, seatbelts and even an internal combustion engine. But it is mostly as the father of aviation that he is remembered, and it is he who pioneered much of the theory of flight He carried out and what shapes and angles produced the greatest lift. In his analyses, he developed the names of the key forces involved in flight, lift, drag and thrust—which still play an important role today. Flight involves a balance between these four forces, but for a successful aeroplane you need both power and control, which is why it took another half-century before Orville and Wilbur Wright made their historic flight at Kittyhawk in the USA on 17th December 1903.</p></div>
+</section>
+<section class="questions" id="questionPanel">
+<div class="timer"><div class="timer-head"><h2>Reading timer</h2><span class="optional">20 minutes suggested</span></div><div class="clock" id="clock">20:00</div><div class="timer-controls"><label for="minutes">Min</label><input id="minutes" max="180" min="0" type="number" value="20"/><label for="seconds">Sec</label><input id="seconds" max="59" min="0" type="number" value="0"/><button class="btn secondary" id="setTimer" type="button">Set</button><button class="btn primary" id="startTimer" type="button">Start</button><button class="btn secondary" id="pauseTimer" type="button">Pause</button><button class="btn secondary" id="resetTimer" type="button">Reset</button></div></div>
+
+
+
+
+
+<section class="group"><h2>Questions 14–19</h2>
+<p class="instruction">Reading Passage 2 has six paragraphs, A–F. Choose the correct heading for each paragraph from the list below. Use each heading once.</p>
+<div class="word-bank-wrap"><div class="word-bank-heading"><b>List of Headings</b><span>Drag the correct heading into each paragraph box.</span></div>
+<div class="word-bank" id="wordBank">
+<div class="word-option" draggable="true" data-letter="i" tabindex="0" role="button"><b>i</b><span>The earliest attempts to achieve human flight</span></div>
+<div class="word-option" draggable="true" data-letter="ii" tabindex="0" role="button"><b>ii</b><span>Public reaction to the pioneers of flight</span></div>
+<div class="word-option" draggable="true" data-letter="iii" tabindex="0" role="button"><b>iii</b><span>A practical demonstration of an aeronautical principle</span></div>
+<div class="word-option" draggable="true" data-letter="iv" tabindex="0" role="button"><b>iv</b><span>The importance of angles in achieving lift</span></div>
+<div class="word-option" draggable="true" data-letter="v" tabindex="0" role="button"><b>v</b><span>A misunderstanding about the nature of air</span></div>
+<div class="word-option" draggable="true" data-letter="vi" tabindex="0" role="button"><b>vi</b><span>The discovery of several key factors affecting wing design</span></div>
+<div class="word-option" draggable="true" data-letter="vii" tabindex="0" role="button"><b>vii</b><span>Additional wing features that help control flight</span></div>
+</div><p class="drag-hint">You can also tap a heading, then tap a paragraph box. Tap a filled answer to remove it.</p></div>
+<div class="matching-questions">
+<article class="question"><div class="qtitle"><span class="qnum">14</span><span>Paragraph A</span></div><span class="drop-slot" data-q="14" role="button" tabindex="0"><span class="drop-placeholder">Drop heading here</span></span></article><article class="question"><div class="qtitle"><span class="qnum">15</span><span>Paragraph B</span></div><span class="drop-slot" data-q="15" role="button" tabindex="0"><span class="drop-placeholder">Drop heading here</span></span></article><article class="question"><div class="qtitle"><span class="qnum">16</span><span>Paragraph C</span></div><span class="drop-slot" data-q="16" role="button" tabindex="0"><span class="drop-placeholder">Drop heading here</span></span></article><article class="question"><div class="qtitle"><span class="qnum">17</span><span>Paragraph D</span></div><span class="drop-slot" data-q="17" role="button" tabindex="0"><span class="drop-placeholder">Drop heading here</span></span></article><article class="question"><div class="qtitle"><span class="qnum">18</span><span>Paragraph E</span></div><span class="drop-slot" data-q="18" role="button" tabindex="0"><span class="drop-placeholder">Drop heading here</span></span></article><article class="question"><div class="qtitle"><span class="qnum">19</span><span>Paragraph F</span></div><span class="drop-slot" data-q="19" role="button" tabindex="0"><span class="drop-placeholder">Drop heading here</span></span></article>
+</div></section>
+<section class="group"><h2>Questions 20–24</h2><p class="instruction">Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.</p>
+<div class="question summary-question"><h3>Designing aeroplane wings</h3>
+<p>Hang-gliders, microlights, small planes and birds share the same wing shape—a curve which provides the maximum amount of <input class="inline-answer" id="q20" type="text" autocomplete="off" placeholder="20" aria-label="Question 20">. But while these wings can support an individual person, they cannot support the weight of a huge aircraft. In fact, the enormous wings of a modern plane look like a thin <input class="inline-answer" id="q21" type="text" autocomplete="off" placeholder="21" aria-label="Question 21"> when viewed from the side. Space is not wasted because the <input class="inline-answer" id="q22" type="text" autocomplete="off" placeholder="22" aria-label="Question 22"> needed to power a flight is kept inside each wing. The pilot can adjust the <input class="inline-answer" id="q23" type="text" autocomplete="off" placeholder="23" aria-label="Question 23"> which are located at the <input class="inline-answer" id="q24" type="text" autocomplete="off" placeholder="24" aria-label="Question 24"> of the wings. This changes the aerofoil’s curvature as well as the angle of attack and causes the plane to rise or descend.</p></div></section>
+<section class="group"><h2>Questions 25–26</h2><p class="instruction">Choose TWO letters, A–E. Which TWO things does the writer state about George Cayley?</p>
+<div class="multi-options">
+<label class="multi-option"><input type="checkbox" name="q25q26" value="A"> A. He made a lot of money from his inventions.</label>
+<label class="multi-option"><input type="checkbox" name="q25q26" value="B"> B. He understood how to design aeroplane engines 50 years before Orville and Wilbur Wright.</label>
+<label class="multi-option"><input type="checkbox" name="q25q26" value="C"> C. His studies included how to achieve the maximum lift.</label>
+<label class="multi-option"><input type="checkbox" name="q25q26" value="D"> D. He worked closely with other scientists.</label>
+<label class="multi-option"><input type="checkbox" name="q25q26" value="E"> E. He reached his conclusions by conducting a series of tests.</label>
+</div><p class="drag-hint" id="multiHint">Select exactly two answers.</p></section>
+<div class="actions"><button class="btn primary" id="submit" type="button">Check answers</button><button class="btn secondary" id="resetTest" type="button">Reset test</button></div><section aria-live="polite" class="results" id="results"></section>
+</section></main>
+<nav class="mobile-tabs"><button class="mobile-tab active" id="showPassage" type="button">Passage<small>Read the text</small></button><button class="mobile-tab" id="showQuestions" type="button">Questions<small>Answer 14–26</small></button></nav>
+<div class="highlight-toolbar" id="highlightToolbar"><button class="hl-yellow" id="yellowHighlight" type="button">Yellow highlight</button><button class="hl-green" id="greenHighlight" type="button">Green highlight</button></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const answers={14:'v',15:'iii',16:'iv',17:'vii',18:'i',19:'vi',20:'lift',21:'teardrop',22:'fuel',23:'flaps',24:'rear',25:'C',26:'E'};
+const explanations={
+14:'Paragraph A begins by explaining why people misunderstand air: because it is invisible, they assume it is insubstantial. The writer then clarifies that air is a substance made of gases.',
+15:'Paragraph B describes a hands-on experiment using a knife and a spoon under running water to demonstrate how curvature diverts a flow without disrupting it.',
+16:'Paragraph C explains that the angle of attack affects lift, concluding that a steeper angle produces greater lift.',
+17:'Paragraph D describes flaps on the rear of the wings, which pilots can move to change the aerofoil and help the plane climb or descend.',
+18:'Paragraph E recounts early attempts at human flight, including pioneers who strapped artificial wings to their arms and leapt from high places.',
+19:'Paragraph F describes Cayley’s methodical investigation of wing shapes and angles, and the forces involved in flight.',
+20:'The passage states that a gentle, thin curve provides the best lift.',
+21:'The wings of most large aircraft are described as having the shape of a narrow teardrop in profile.',
+22:'The hollow wings provide room for fuel storage.',
+23:'The pilot can adjust the flaps on the rear of the wings.',
+24:'The passage locates these flaps at the rear of the wings.',
+25:'Cayley investigated which shapes and angles produced the greatest lift.',
+26:'The passage says Cayley carried out investigations into wing shapes and angles; the question’s correct option describes these as a series of tests.'
+};
+let initial=1200,remaining=1200,timer=null,savedRange=null;
+function renderClock(){$('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function stopTimer(){if(timer)clearInterval(timer);timer=null}
+function setTimer(){stopTimer();remaining=Math.max(0,Math.min(10800,(+$('minutes').value||0)*60+(+$('seconds').value||0)));initial=remaining;renderClock();$('clock').style.color=''}
+$('setTimer').onclick=setTimer;
+$('startTimer').onclick=()=>{if(timer||remaining<=0)return;timer=setInterval(()=>{remaining=Math.max(0,remaining-1);renderClock();if(!remaining){stopTimer();$('clock').style.color='var(--accent)'}},1000)};
+$('pauseTimer').onclick=stopTimer;
+$('resetTimer').onclick=()=>{stopTimer();remaining=initial;renderClock();$('clock').style.color=''};
+$('themeToggle').onclick=()=>{document.body.classList.toggle('dark');$('themeToggle').textContent=document.body.classList.contains('dark')?'☀ Light mode':'☾ Night mode'};
+function switchPanel(which){$('passagePanel').classList.toggle('mobile-active',which==='passage');$('questionPanel').classList.toggle('mobile-active',which==='questions');$('showPassage').classList.toggle('active',which==='passage');$('showQuestions').classList.toggle('active',which==='questions')}
+$('showPassage').onclick=()=>switchPanel('passage');$('showQuestions').onclick=()=>switchPanel('questions');
+const passage=$('passageText'),toolbar=$('highlightToolbar');
+function saveSelection(){let sel=window.getSelection();if(sel&&!sel.isCollapsed&&passage.contains(sel.anchorNode)&&passage.contains(sel.focusNode)){savedRange=sel.getRangeAt(0).cloneRange();toolbar.style.display='flex'}}
+passage.addEventListener('mouseup',saveSelection);passage.addEventListener('touchend',()=>setTimeout(saveSelection,80));
+function applyHighlight(cls){if(!savedRange)return;let range=savedRange.cloneRange(),nodes=[],walker=document.createTreeWalker(range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentNode,NodeFilter.SHOW_TEXT);while(walker.nextNode()){let n=walker.currentNode;if(range.intersectsNode(n))nodes.push(n)}nodes.forEach(n=>{let start=n===range.startContainer?range.startOffset:0,end=n===range.endContainer?range.endOffset:n.nodeValue.length;if(end<=start)return;let selectedNode=n.splitText(start);selectedNode.splitText(end-start);let mark=document.createElement('span');mark.className=cls;selectedNode.parentNode.insertBefore(mark,selectedNode);mark.appendChild(selectedNode)});window.getSelection()?.removeAllRanges();savedRange=null;toolbar.style.display='none'}
+$('yellowHighlight').onclick=()=>applyHighlight('highlight-yellow');$('greenHighlight').onclick=()=>applyHighlight('highlight-green');
+passage.addEventListener('click',e=>{let m=e.target.closest('.highlight-yellow,.highlight-green');if(m){let p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()}});
+
+// Questions 37–40: matching task. Function copied from the working AI passage.
+let selectedLetter=null,dragLetter=null;
+const optionNodes=[...document.querySelectorAll('.word-option')];
+const slots=[...document.querySelectorAll('.drop-slot')];
+function currentSlot(letter){return slots.find(s=>s.dataset.answer===letter)}
+function refreshWordBank(){
+  optionNodes.forEach(node=>{
+    const used=!!currentSlot(node.dataset.letter);
+    node.classList.toggle('used',used);
+    node.setAttribute('aria-disabled',used?'true':'false');
+    node.draggable=!used;
+    node.classList.toggle('selected',selectedLetter===node.dataset.letter);
+  });
+  slots.forEach(slot=>{
+    const letter=slot.dataset.answer;
+    slot.classList.toggle('filled',!!letter);
+    slot.innerHTML=letter?'<b>'+letter+'</b>': '<span class="drop-placeholder">Drop here</span>';
+    slot.setAttribute('aria-label',letter?'Question '+slot.dataset.q+', option '+letter+'. Tap to remove.':'Drop an option for question '+slot.dataset.q);
+  });
+}
+function assignOption(slot,letter){
+  if(!slot||!letter)return;
+  const occupied=currentSlot(letter);
+  if(occupied&&occupied!==slot)delete occupied.dataset.answer;
+  if(slot.dataset.answer===letter)delete slot.dataset.answer;
+  else slot.dataset.answer=letter;
+  selectedLetter=null;
+  refreshWordBank();
+}
+optionNodes.forEach(node=>{
+  node.addEventListener('dragstart',e=>{
+    if(node.classList.contains('used')){e.preventDefault();return}
+    dragLetter=node.dataset.letter;
+    node.classList.add('dragging');
+    e.dataTransfer.setData('text/plain',dragLetter);
+    e.dataTransfer.effectAllowed='move';
+  });
+  node.addEventListener('dragend',()=>{node.classList.remove('dragging');dragLetter=null;slots.forEach(s=>s.classList.remove('drag-over'))});
+  node.addEventListener('click',()=>{
+    if(node.classList.contains('used'))return;
+    selectedLetter=selectedLetter===node.dataset.letter?null:node.dataset.letter;
+    refreshWordBank();
+  });
+  node.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ')&&!node.classList.contains('used')){e.preventDefault();node.click()}
+  });
+});
+slots.forEach(slot=>{
+  slot.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';slot.classList.add('drag-over')});
+  slot.addEventListener('dragleave',()=>slot.classList.remove('drag-over'));
+  slot.addEventListener('drop',e=>{e.preventDefault();slot.classList.remove('drag-over');assignOption(slot,e.dataTransfer.getData('text/plain')||dragLetter)});
+  slot.addEventListener('click',()=>{
+    if(selectedLetter){assignOption(slot,selectedLetter)}
+    else if(slot.dataset.answer){delete slot.dataset.answer;refreshWordBank()}
+  });
+  slot.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ')&&selectedLetter){e.preventDefault();assignOption(slot,selectedLetter)}
+    else if((e.key==='Backspace'||e.key==='Delete')&&slot.dataset.answer){delete slot.dataset.answer;refreshWordBank()}
+  });
+});
+refreshWordBank();
+
+
+
+const evidence={
+14:{p:'A',q:'because air is invisible it must be insubstantial too'},
+15:{p:'B',q:'carrying out an experiment with knives and spoons under a running tap'},
+16:{p:'C',q:'the steeper the angle, the greater the lift'},
+17:{p:'D',q:'allow the pilot to climb or descend'},
+18:{p:'E',q:'strap artificial wings to their arms and leap from high places'},
+19:{p:'F',q:'the first person who really began to explore the shape of wings methodically'},
+20:{p:'D',q:'A gentle, thin, curve provides the best lift'},
+21:{p:'D',q:'the shape of a narrow teardrop'},
+22:{p:'D',q:'room for fuel storage'},
+23:{p:'D',q:'flaps'},
+24:{p:'D',q:'rear of the wings'},
+25:{p:'F',q:'what shapes and angles produced the greatest lift'},
+26:{p:'F',q:'He carried out'}
+};
+function findTextRange(root,phrase){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];let full='';
+  while(walker.nextNode()){const n=walker.currentNode;nodes.push({node:n,start:full.length,end:full.length+n.nodeValue.length});full+=n.nodeValue}
+  const at=full.indexOf(phrase);if(at<0)return null;
+  const finish=at+phrase.length;
+  const a=nodes.find(x=>at>=x.start&&at<x.end),b=nodes.find(x=>finish>x.start&&finish<=x.end);
+  if(!a||!b)return null;
+  const range=document.createRange();range.setStart(a.node,at-a.start);range.setEnd(b.node,finish-b.start);return range;
+}
+function clearEvidence(){
+  passage.querySelectorAll('.answer-evidence-label').forEach(label=>label.remove());
+  passage.querySelectorAll('mark.answer-evidence').forEach(mark=>{
+    const parent=mark.parentNode;while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);mark.remove();parent.normalize();
+  });
+}
+function markEvidence(){
+  clearEvidence();let marked=0;
+  Object.entries(evidence).forEach(([num,ev])=>{
+    const para=passage.querySelector('p[data-paragraph="'+ev.p+'"]');if(!para)return;
+    const range=findTextRange(para,ev.q);if(!range){console.warn('Evidence text not found for Q'+num);return}
+    const mark=document.createElement('mark');mark.className='answer-evidence';
+    try{
+      range.surroundContents(mark);
+      const label=document.createElement('span');label.className='answer-evidence-label';
+      label.textContent=ev.note?'Q'+num+' · NOT GIVEN':'Q'+num;
+      if(ev.note)label.title=ev.note;
+      mark.parentNode.insertBefore(label,mark.nextSibling);marked++;
+    }catch(e){console.warn('Evidence marking failed for Q'+num,e)}
+  });
+  return marked;
+}
+
+function showResults(items,score,total){const r=$('results');r.replaceChildren();const h=document.createElement('h3');h.textContent='Your results';const sc=document.createElement('div');sc.className='score';sc.textContent=score+' / '+total+' ('+Math.round(score/total*100)+'%)';const p=document.createElement('p');p.textContent='Review your responses and open each justification to see why the answer is supported by the passage.';const list=document.createElement('div');list.className='response-list';items.forEach(it=>{const card=document.createElement('div');card.className='response-item '+(it.ok?'is-correct':'is-incorrect');const title=document.createElement('strong');title.textContent='Question '+it.q;const status=document.createElement('span');status.className='response-status';status.textContent=it.ok?'✓ Correct':'✕ Incorrect';const detail=document.createElement('div');detail.className='response-detail';detail.textContent='Your answer: '+(it.answer||'—')+' · Correct answer: '+it.correct;const d=document.createElement('details');d.className='justification';const sum=document.createElement('summary');sum.textContent='Justification';const why=document.createElement('p');why.textContent=it.why;d.append(sum,why);card.append(title,status,detail,d);list.append(card)});r.append(h,sc,p,list);r.classList.add('show')}
+$('submit').addEventListener('click',()=>{
+  try{
+    const items=[];let score=0;
+    for(let q=14;q<=26;q++){
+      let got='';
+      if(q>=14&&q<=19){const el=document.querySelector('.drop-slot[data-q="'+q+'"]');got=el?el.dataset.answer||'':''}
+      else if(q>=20&&q<=24){const el=$('q'+q);got=el?el.value.trim().toLowerCase():''}
+      else {const selected=[...document.querySelectorAll('input[name="q25q26"]:checked')].map(x=>x.value).sort();got=selected.includes(answers[q])?answers[q]:''}
+      const ok=got.toLowerCase()===answers[q].toLowerCase();if(ok)score++;
+      items.push({q,answer:got,correct:answers[q],ok,why:explanations[q]});
+    }
+    showResults(items,score,13);
+    const marked=markEvidence();
+    const note=document.createElement('p');note.className='instruction';
+    note.textContent='Passage references are highlighted and labelled Q14–Q26 ('+marked+' of 13 locations marked).';
+    $('results').insertBefore(note,$('results').querySelector('.response-list'));
+    $('results').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){console.error(e);$('results').classList.add('show');$('results').textContent='There was a problem checking the answers. Please reload the page and try again.'}
+});
+document.querySelectorAll('input[name="q25q26"]').forEach(box=>box.addEventListener('change',()=>{
+  const chosen=[...document.querySelectorAll('input[name="q25q26"]:checked')];
+  if(chosen.length>2){box.checked=false;}
+  $('multiHint').textContent=[...document.querySelectorAll('input[name="q25q26"]:checked')].length===2?'Two answers selected.':'Select exactly two answers.';
+}));
+$('resetTest').onclick=()=>{if(!confirm('Reset all answers, highlights, timer and results?'))return;document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(x=>x.checked=false);document.querySelectorAll('.inline-answer').forEach(x=>x.value='');document.querySelectorAll('.drop-slot').forEach(slot=>delete slot.dataset.answer);refreshWordBank();clearEvidence();passage.querySelectorAll('.highlight-yellow,.highlight-green').forEach(m=>{let p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()});$('results').classList.remove('show');$('results').replaceChildren();stopTimer();remaining=initial;renderClock();$('clock').style.color='';switchPanel('passage')};
+renderClock();
+refreshWordBank();
+})();
+</script>
+</body>
+</html>
